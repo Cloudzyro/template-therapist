@@ -1,0 +1,118 @@
+---
+import Base from "../layouts/Base.astro";
+import { fees } from "../data/site";
+---
+
+<Base title="Fees and insurance" description="Session fees, reduced-fee spots, insurance, superbills and your right to a Good Faith Estimate.">
+  <header class="page-head wrap">
+    <h1>Fees and insurance</h1>
+    <p class="lede">What sessions cost, how insurance works with my practice, and the reduced-fee spots I keep open.</p>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <div class="two">
+        <h2>Session fees</h2>
+        <table>
+          <tbody>
+            {fees.sessions.map((s) => (
+              <tr>
+                <th scope="row">{s.name}</th>
+                <td class="muted">{s.length}</td>
+                <td class="amt">{s.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <hr class="horizon" />
+      <div class="two">
+        <h2>Reduced fees</h2>
+        <p class="body">{fees.sliding}</p>
+      </div>
+      <hr class="horizon" />
+      <div class="two">
+        <h2>Insurance</h2>
+        <div class="body">
+          <p>{fees.insuranceIntro}</p>
+          <h3>In network with</h3>
+          <ul class="plans">{fees.inNetwork.map((p) => <li>{p}</li>)}</ul>
+          <p class="muted">{fees.inNetworkNote}</p>
+          <h3>Paying</h3>
+          <ul class="plain">{fees.payment.map((p) => <li>{p}</li>)}</ul>
+        </div>
+      </div>
+      <hr class="horizon" />
+      <div class="two">
+        <h2>Good Faith Estimate</h2>
+        <p class="body">{fees.gfe}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.4fr);
+    gap: clamp(16px, 6vw, 96px);
+    align-items: start;
+  }
+  .two h2 {
+    font-size: 2rem;
+  }
+  .body {
+    color: var(--ink-2);
+    max-width: var(--read);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 14px 16px 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  th {
+    font-weight: 500;
+  }
+  .amt {
+    text-align: right;
+    padding-right: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 24px 0 8px;
+  }
+  .plans,
+  .plain {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .plans li,
+  .plain li {
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .plans li {
+    color: var(--ink);
+  }
+  @media (max-width: 760px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    td.muted {
+      display: none;
+    }
+  }
+</style>

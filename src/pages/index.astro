@@ -1,0 +1,223 @@
+---
+import Base from "../layouts/Base.astro";
+import Window from "../components/Window.astro";
+import { home, specialties, approach, fees } from "../data/site";
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{home.title}</h1>
+        <p class="lede">{home.text}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/first-session">Book a free 15-minute call</a>
+          <a class="link" href="/approach">How I work</a>
+        </div>
+      </div>
+      <div class="art"><Window /></div>
+    </div>
+    <dl class="wrap facts">
+      {home.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap">
+    <hr class="horizon" />
+    <div class="read intro">
+      {home.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <hr class="horizon" />
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>What people come to me for</h2>
+      <p class="muted">And a few things I'm not the right fit for, on the <a href="/specialties">specialties page</a>.</p>
+    </div>
+    <ul class="spec">
+      {specialties.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <hr class="horizon" />
+    <div class="two">
+      <div>
+        <h2>How sessions go</h2>
+      </div>
+      <ol class="steps">
+        {approach.sessions.map((s) => <li>{s}</li>)}
+      </ol>
+    </div>
+    <hr class="horizon" />
+  </section>
+
+  <section class="wrap two fees">
+    <div>
+      <h2>Fees</h2>
+      <p class="muted">Insurance, superbills and reduced-fee spots are on the <a href="/fees">fees page</a>.</p>
+    </div>
+    <table>
+      <tbody>
+        {fees.sessions.map((s) => (
+          <tr>
+            <th scope="row">{s.name}</th>
+            <td class="muted">{s.length}</td>
+            <td class="amt">{s.price}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap closing">
+    <hr class="horizon" />
+    <h2>Whenever you're ready</h2>
+    <p class="lede">A short call, no commitment. We'll talk about what's going on and whether I'm the right person to help.</p>
+    <a class="btn btn-primary" href="/first-session">Book a free call</a>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(48px, 8vw, 104px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr);
+    gap: clamp(32px, 7vw, 112px);
+    align-items: center;
+  }
+  .hero h1 {
+    max-width: 17ch;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .link {
+    color: var(--ink);
+  }
+  .art {
+    max-width: 320px;
+    justify-self: end;
+    width: 100%;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(48px, 7vw, 80px);
+    margin-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts div {
+    padding: 20px 20px 0 0;
+  }
+  .facts dt {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .intro p {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    line-height: 1.45;
+  }
+  .intro p + p {
+    color: var(--ink-2);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: clamp(24px, 6vw, 96px);
+    align-items: start;
+  }
+  .spec {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+  .spec li {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .spec h3 {
+    font-size: 1.375rem;
+    margin-bottom: 4px;
+  }
+  .spec p {
+    color: var(--ink-2);
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink-2);
+  }
+  .steps li + li {
+    margin-top: 12px;
+  }
+  .fees {
+    margin-top: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 14px 16px 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  th {
+    font-weight: 500;
+  }
+  .amt {
+    text-align: right;
+    padding-right: 0;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .closing .lede {
+    margin-bottom: 24px;
+  }
+  @media (max-width: 860px) {
+    .hero-grid,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .art {
+      justify-self: start;
+      max-width: 240px;
+    }
+    .spec {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+    .facts div {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    td.muted {
+      display: none;
+    }
+  }
+</style>

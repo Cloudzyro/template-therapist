@@ -1,0 +1,250 @@
+---
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/work-sans";
+import "../styles/global.css";
+import { site, crisis } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  description: site.description,
+  telephone: site.phone,
+  email: site.email,
+  url: Astro.site?.toString(),
+  employee: { "@type": "Person", name: site.person },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+  },
+};
+const links = [
+  { href: "/approach", label: "Approach" },
+  { href: "/specialties", label: "Specialties" },
+  { href: "/fees", label: "Fees and insurance" },
+  { href: "/faq", label: "FAQ" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f1efea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="brand" href="/">
+        <span class="bname">{site.name}</span>
+        <span class="bperson">{site.person}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {links.map((l) => <li><a href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-sm book" href="/first-session">Book a free call</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li><a href="/first-session">Book a free call</a></li>
+        </ul>
+      </details>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="crisis" role="note">{crisis}</p>
+        <div class="cols">
+          <div>
+            <p class="fname">{site.name}</p>
+            <p class="muted">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+            <p class="muted">{site.hours}</p>
+          </div>
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/first-session">Your first session</a></li>
+          </ul>
+          <ul>
+            <li><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+        </div>
+        <p class="muted fine">{site.license}. &copy; {new Date().getFullYear()} {site.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    min-height: 88px;
+  }
+  .brand {
+    display: grid;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .bname {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .bperson {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  nav {
+    margin-left: auto;
+  }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color 160ms var(--ease);
+  }
+  nav a:hover,
+  nav a[aria-current="page"] {
+    color: var(--ink);
+  }
+  nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--accent);
+  }
+  .menu {
+    display: none;
+    margin-left: auto;
+    position: relative;
+  }
+  .menu summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-control);
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 5;
+    min-width: 230px;
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: 0 8px 24px rgba(34, 40, 44, 0.06);
+  }
+  .menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .menu a:hover {
+    background: var(--raised);
+  }
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 48px 32px;
+    margin-top: 64px;
+  }
+  .crisis {
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    color: var(--ink);
+    max-width: 48rem;
+    margin-bottom: 40px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+  .fname {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+  }
+  .foot ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .foot ul a {
+    color: var(--ink-2);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .foot ul a:hover {
+    text-decoration: underline;
+  }
+  .fine {
+    margin-top: 40px;
+  }
+  @media (max-width: 920px) {
+    nav,
+    .book {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

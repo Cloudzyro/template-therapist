@@ -1,0 +1,280 @@
+:root {
+  --page: #f1efea;
+  --card: #f7f5f1;
+  --raised: #e8e5de;
+  --ink: #22282c;
+  --ink-2: #4c5459;
+  --muted: #687075;
+  --line: rgba(34, 40, 44, 0.1);
+  --line-strong: rgba(34, 40, 44, 0.2);
+  --accent: #3f5a6b;
+  --accent-press: #334a59;
+
+  --font-display: "EB Garamond Variable", Garamond, Georgia, serif;
+  --font-body: "Work Sans Variable", "Helvetica Neue", Arial, sans-serif;
+
+  --r-control: 8px;
+  --r-card: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wrap: 1080px;
+  --read: 38rem;
+  --gutter: clamp(20px, 5vw, 48px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.read {
+  max-width: var(--read);
+}
+
+.section {
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.lede {
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  max-width: var(--read);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* The signature: a quiet horizon line with a low sun on it */
+.horizon {
+  position: relative;
+  height: 1px;
+  background: var(--line-strong);
+  margin-block: clamp(48px, 7vw, 88px);
+  border: 0;
+  overflow: visible;
+}
+
+.horizon::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: -6px;
+  width: 12px;
+  height: 6px;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  background: var(--page);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-press);
+}
+
+.btn-line {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-line:hover {
+  background: var(--raised);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 10;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: var(--r-control);
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+.page-head {
+  padding-block: clamp(56px, 9vw, 112px) clamp(16px, 3vw, 32px);
+}
+
+.page-head + .section {
+  padding-top: clamp(32px, 5vw, 56px);
+}
+
+/* Forms */
+.cz-form {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.field small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  background: #fbfaf8;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  padding: 12px;
+  min-height: 48px;
+}
+
+.form-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-status {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

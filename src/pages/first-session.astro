@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import Form from "../components/Form.astro";
+import { site, firstSession, crisis } from "../data/site";
+---
+
+<Base title="Your first session" description="Book a free 15-minute consultation with Clara Whitfield, LCSW, or send a short note.">
+  <header class="page-head wrap">
+    <h1>Starting therapy</h1>
+    <p class="lede">The first step is a free 15-minute call. Book it directly, or leave a short note and I'll get back to you within two business days.</p>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      <div>
+        <ol class="steps">
+          {firstSession.steps.map((s) => <li><h2>{s.title}</h2><p>{s.text}</p></li>)}
+        </ol>
+        <a class="btn btn-primary" href={site.bookingUrl}>Book a free 15-minute call</a>
+        <p class="muted crisis">{crisis}</p>
+      </div>
+      <div class="note-box">
+        <h2>Or send a short note</h2>
+        <Form subject="Consultation request" button="Send note" success="Thank you. I'll reply within two business days." note={firstSession.privacy}>
+          <div class="field-row">
+            <label class="field"><span>Name <small>(first name is fine)</small></span><input name="name" autocomplete="given-name" required /></label>
+            <label class="field"><span>Email or phone</span><input name="contact" required /></label>
+          </div>
+          <label class="field">
+            <span>Interested in</span>
+            <select name="session_type">
+              <option>Individual therapy</option>
+              <option>Couples therapy</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Prefer</span>
+            <select name="format">
+              <option>In person in Brookhaven</option>
+              <option>Video</option>
+              <option>Either</option>
+            </select>
+          </label>
+          <label class="field"><span>Good times to reach you <small>(optional)</small></span><input name="times" /></label>
+        </Form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .steps {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    counter-reset: s;
+  }
+  .steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 16px 0 16px 40px;
+    border-top: 1px solid var(--line);
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .steps h2 {
+    font-size: 1.375rem;
+    margin-bottom: 4px;
+  }
+  .steps p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .crisis {
+    margin-top: 32px;
+  }
+  .note-box {
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .note-box h2 {
+    font-size: 1.75rem;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

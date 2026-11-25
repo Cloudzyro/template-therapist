@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import { specialties, notAFit } from "../data/site";
+---
+
+<Base title="Specialties" description="Therapy for anxiety, life transitions, grief, couples, burnout and self-esteem.">
+  <header class="page-head wrap">
+    <h1>What I can help with</h1>
+    <p class="lede">These are the things I see most and have trained for. If yours isn't here, ask anyway.</p>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="spec">
+        {specialties.map((s) => <li><h2>{s.name}</h2><p>{s.text}</p></li>)}
+      </ul>
+      <hr class="horizon" />
+      <div class="read">
+        <h2>When I'm not the right fit</h2>
+        <p class="muted">For these, I'll help you find someone who is.</p>
+        <ul class="nf">{notAFit.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .spec {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+  }
+  .spec li {
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .spec h2 {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+  }
+  .spec p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .nf {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 760px) {
+    .spec {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

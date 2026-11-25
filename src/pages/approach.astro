@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { approach } from "../data/site";
+---
+
+<Base title="Approach" description="How therapy with Clara Whitfield works: CBT, ACT, emotionally focused therapy and grief-informed work, in plain words.">
+  <header class="page-head wrap">
+    <h1>How I work</h1>
+    <p class="lede">{approach.intro}</p>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <dl class="methods">
+        {approach.methods.map((m) => <div><dt>{m.name}</dt><dd>{m.text}</dd></div>)}
+      </dl>
+      <hr class="horizon" />
+      <div class="read">
+        <h2>What sessions are like</h2>
+        {approach.sessions.map((s) => <p>{s}</p>)}
+        <p><a class="btn btn-primary" href="/first-session">Book a free call</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .methods {
+    margin: 0;
+    max-width: 52rem;
+  }
+  .methods div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 16px 48px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+  dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .read p {
+    color: var(--ink-2);
+  }
+  @media (max-width: 720px) {
+    .methods div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>
