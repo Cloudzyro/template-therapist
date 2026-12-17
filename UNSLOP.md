@@ -12,7 +12,7 @@ Slop level: light. Built against the signs from the start; the first render show
 
 ## Direction
 
-- Product: the site of a solo therapist, so someone hesitant can learn how she works, what it costs and book a free call
+- Product: the site of a counsellor in private practice in Bristol, so someone hesitant can learn how she works, what it costs and book a free call
 - Character: calm, discreet, plainspoken
 - World: a quiet consulting room, morning light on a sill, a notebook, stone and linen
 - Moments: the small window painting beside the headline; the fee table set in the serif with prices aligned
@@ -26,3 +26,7 @@ Slop level: light. Built against the signs from the start; the first render show
 
 screenshot-2: Fees and insurance
 screenshot-3: FAQ
+
+## UK edition (17 December 2026)
+
+Rewritten for a British practice: Fern Ashby Counselling, Redland, Bristol. UK English, pounds, BACP registration line, a UK crisis note (999, Samaritans 116 123, NHS 111), private health insurance and an NHS Talking Therapies note in place of US insurance, superbills and the Good Faith Estimate.

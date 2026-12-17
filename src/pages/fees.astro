@@ -3,10 +3,10 @@ import Base from "../layouts/Base.astro";
 import { fees } from "../data/site";
 ---
 
-<Base title="Fees and insurance" description="Session fees, reduced-fee spots, insurance, superbills and your right to a Good Faith Estimate.">
+<Base title="Fees and insurance" description="Session fees, reduced-fee spaces, private health insurance and free NHS options.">
   <header class="page-head wrap">
     <h1>Fees and insurance</h1>
-    <p class="lede">What sessions cost, how insurance works with my practice, and the reduced-fee spots I keep open.</p>
+    <p class="lede">What sessions cost, how private health insurance works, and the reduced-fee spaces I keep open.</p>
   </header>
   <section class="section">
     <div class="wrap">
@@ -34,7 +34,7 @@ import { fees } from "../data/site";
         <h2>Insurance</h2>
         <div class="body">
           <p>{fees.insuranceIntro}</p>
-          <h3>In network with</h3>
+          <h3>Registered with</h3>
           <ul class="plans">{fees.inNetwork.map((p) => <li>{p}</li>)}</ul>
           <p class="muted">{fees.inNetworkNote}</p>
           <h3>Paying</h3>
@@ -43,8 +43,8 @@ import { fees } from "../data/site";
       </div>
       <hr class="horizon" />
       <div class="two">
-        <h2>Good Faith Estimate</h2>
-        <p class="body">{fees.gfe}</p>
+        <h2>On the NHS</h2>
+        <p class="body">{fees.nhs}</p>
       </div>
     </div>
   </section>

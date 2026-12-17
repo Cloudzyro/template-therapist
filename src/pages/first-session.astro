@@ -4,10 +4,10 @@ import Form from "../components/Form.astro";
 import { site, firstSession, crisis } from "../data/site";
 ---
 
-<Base title="Your first session" description="Book a free 15-minute consultation with Clara Whitfield, LCSW, or send a short note.">
+<Base title="Your first session" description="Book a free 15-minute consultation with Fern Ashby, or send a short note.">
   <header class="page-head wrap">
     <h1>Starting therapy</h1>
-    <p class="lede">The first step is a free 15-minute call. Book it directly, or leave a short note and I'll get back to you within two business days.</p>
+    <p class="lede">The first step is a free 15-minute call. Book it directly, or leave a short note and I'll get back to you within two working days.</p>
   </header>
   <section class="section">
     <div class="wrap grid">
@@ -20,7 +20,7 @@ import { site, firstSession, crisis } from "../data/site";
       </div>
       <div class="note-box">
         <h2>Or send a short note</h2>
-        <Form subject="Consultation request" button="Send note" success="Thank you. I'll reply within two business days." note={firstSession.privacy}>
+        <Form subject="Consultation request" button="Send note" success="Thank you. I'll reply within two working days." note={firstSession.privacy}>
           <div class="field-row">
             <label class="field"><span>Name <small>(first name is fine)</small></span><input name="name" autocomplete="given-name" required /></label>
             <label class="field"><span>Email or phone</span><input name="contact" required /></label>
@@ -28,15 +28,15 @@ import { site, firstSession, crisis } from "../data/site";
           <label class="field">
             <span>Interested in</span>
             <select name="session_type">
-              <option>Individual therapy</option>
-              <option>Couples therapy</option>
+              <option>Individual counselling</option>
+              <option>Couples counselling</option>
               <option>Not sure yet</option>
             </select>
           </label>
           <label class="field">
             <span>Prefer</span>
             <select name="format">
-              <option>In person in Brookhaven</option>
+              <option>In person in Bristol</option>
               <option>Video</option>
               <option>Either</option>
             </select>
